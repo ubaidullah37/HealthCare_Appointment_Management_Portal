@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+{% block title %}Home – Smart Healthcare Portal{% endblock %}
+
+{% block content %}
+<!-- ═══ Hero Section ═══ -->
+<section class="hero-section">
+    <div class="container position-relative" style="z-index: 2;">
+        <div class="row align-items-center">
+            <div class="col-lg-7 animate-in">
+                <span class="badge rounded-pill px-3 py-2 mb-3" style="background: rgba(0,212,170,0.12); color: var(--accent); font-size: 0.85rem;">
+                    <i class="fas fa-shield-virus me-1"></i> Trusted Healthcare Platform
+                </span>
+                <h1 class="hero-title">
+                    Smart <span class="gradient-text">Healthcare</span><br>
+                    Appointment Management<br>
+                    System
+                </h1>
+                <p class="hero-subtitle">
+                    Book appointments with top doctors, manage your health records, and receive timely medical care — all from one modern, secure platform.
+                </p>
+                <div class="d-flex gap-3 flex-wrap">
+                    <a href="{% url 'appointment_list' %}" class="btn-glow">
+                        <i class="fas fa-calendar-plus me-2"></i>Book Appointment
+                    </a>
+                    <a href="{% url 'doctors' %}" class="btn-outline-glow">
+                        <i class="fas fa-user-md me-2"></i>Our Doctors
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-5 text-center mt-5 mt-lg-0 animate-in animate-delay-2">
+                <div style="font-size: 12rem; opacity: 0.15; line-height: 1;">
+                    <i class="fas fa-hospital"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ Stats Bar ═══ -->
+<section class="py-4">
+    <div class="container">
+        <div class="row g-4 text-center">
+            <div class="col-6 col-md-3 animate-in animate-delay-1">
+                <div class="glass-card py-3">
+                    <h3 class="gradient-text mb-1" style="font-weight:700; background: var(--gradient-2); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">50+</h3>
+                    <small class="text-secondary">Expert Doctors</small>
+                </div>
+            </div>
+            <div class="col-6 col-md-3 animate-in animate-delay-2">
+                <div class="glass-card py-3">
+                    <h3 class="gradient-text mb-1" style="font-weight:700; background: var(--gradient-2); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">10K+</h3>
+                    <small class="text-secondary">Patients Served</small>
+                </div>
+            </div>
+            <div class="col-6 col-md-3 animate-in animate-delay-3">
+                <div class="glass-card py-3">
+                    <h3 class="gradient-text mb-1" style="font-weight:700; background: var(--gradient-2); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">24/7</h3>
+                    <small class="text-secondary">Support Available</small>
+                </div>
+            </div>
+            <div class="col-6 col-md-3 animate-in animate-delay-4">
+                <div class="glass-card py-3">
+                    <h3 class="gradient-text mb-1" style="font-weight:700; background: var(--gradient-2); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">15+</h3>
+                    <small class="text-secondary">Specializations</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ Services Section ═══ -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="section-heading animate-in">Our <span class="gradient-text" style="background: var(--gradient-2); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Services</span></h2>
+        <p class="section-subheading animate-in animate-delay-1">Comprehensive healthcare solutions designed for your well-being</p>
+
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4 animate-in animate-delay-1">
+                <div class="glass-card h-100">
+                    <div class="card-icon" style="background: var(--gradient-1);">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h5>Online Appointments</h5>
+                    <p>Book appointments with your preferred doctor at your convenient time. No queues, no waiting.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 animate-in animate-delay-2">
+                <div class="glass-card h-100">
+                    <div class="card-icon" style="background: var(--gradient-2);">
+                        <i class="fas fa-stethoscope"></i>
+                    </div>
+                    <h5>Expert Consultations</h5>
+                    <p>Access top-tier doctors across multiple specializations for comprehensive medical guidance.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 animate-in animate-delay-3">
+                <div class="glass-card h-100">
+                    <div class="card-icon" style="background: var(--gradient-3);">
+                        <i class="fas fa-file-medical"></i>
+                    </div>
+                    <h5>Medical Records</h5>
+                    <p>Securely store and access your complete medical history and appointment records online.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 animate-in animate-delay-4">
+                <div class="glass-card h-100">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #f5af19, #f12711);">
+                        <i class="fas fa-prescription-bottle-medical"></i>
+                    </div>
+                    <h5>E-Prescriptions</h5>
+                    <p>Receive digital prescriptions directly from your doctor after every consultation.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 animate-in animate-delay-5">
+                <div class="glass-card h-100">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #11998e, #38ef7d);">
+                        <i class="fas fa-shield-virus"></i>
+                    </div>
+                    <h5>Health Checkups</h5>
+                    <p>Schedule routine health checkups and preventive screenings with just a few clicks.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 animate-in animate-delay-6">
+                <div class="glass-card h-100">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h5>24/7 Support</h5>
+                    <p>Round-the-clock customer support to assist you with any queries or emergencies.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

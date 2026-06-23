@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+{% block title %}Appointments – Smart Healthcare Portal{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="animate-in">Manage <span class="gradient-text" style="background: var(--gradient-2); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Appointments</span></h1>
+    <p class="animate-in animate-delay-1">Book new appointments and manage your existing bookings</p>
+</div>
+
+<div class="container pb-5">
+    <div class="row g-4">
+        <!-- ═══ Booking Form ═══ -->
+        <div class="col-lg-5 animate-in animate-delay-1">
+            <div class="form-glass">
+                <h4 class="mb-4"><i class="fas fa-calendar-plus me-2" style="color: var(--accent);"></i>Book Appointment</h4>
+                <form method="POST" action="{% url 'appointment_create' %}">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label">Patient Name</label>
+                        <input type="text" name="patient_name" class="form-control" placeholder="Enter full name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" name="email" class="form-control" placeholder="patient@email.com" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Doctor</label>
+                        <select name="doctor_name" class="form-select" required>
+                            <option value="" disabled selected>Select a doctor</option>
+                            {% for doctor in doctors %}
+                            <option value="{{ doctor.name }}">{{ doctor.name }} — {{ doctor.specialty }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Appointment Date</label>
+                        <input type="date" name="appointment_date" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Symptoms</label>
+                        <textarea name="symptoms" class="form-control" rows="3" placeholder="Describe your symptoms..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-glow w-100">
+                        <i class="fas fa-check-circle me-2"></i>Book Now
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- ═══ Appointments List ═══ -->
+        <div class="col-lg-7 animate-in animate-delay-2">
+            <!-- Search & Filter Bar -->
+            <div class="filter-bar d-flex flex-wrap gap-3 align-items-end">
+                <form method="GET" action="{% url 'appointment_list' %}" class="d-flex flex-wrap gap-3 w-100">
+                    <div class="flex-grow-1">
+                        <label class="form-label text-secondary small mb-1">Search by Patient</label>
+                        <input type="text" name="search" value="{{ search_query }}" class="form-control" style="background:var(--bg-dark);border:1px solid rgba(255,255,255,0.1);color:var(--text-primary);border-radius:10px;" placeholder="Patient name...">
+                    </div>
+                    <div>
+                        <label class="form-label text-secondary small mb-1">Filter by Date</label>
+                        <input type="date" name="date" value="{{ date_filter }}" class="form-control" style="background:var(--bg-dark);border:1px solid rgba(255,255,255,0.1);color:var(--text-primary);border-radius:10px;">
+                    </div>
+                    <div class="d-flex align-items-end gap-2">
+                        <button type="submit" class="btn btn-sm px-3 py-2" style="background:var(--accent);color:var(--bg-dark);border-radius:10px;font-weight:600;">
+                            <i class="fas fa-search"></i>
+                        </button>
+                        <a href="{% url 'appointment_list' %}" class="btn btn-sm px-3 py-2" style="background:rgba(255,255,255,0.05);color:var(--text-secondary);border-radius:10px;">
+                            <i class="fas fa-times"></i>
+                        </a>
+                    </div>
+                </form>
+            </div>
+
+            <h4 class="mb-3"><i class="fas fa-list me-2" style="color: var(--accent);"></i>All Appointments</h4>
+
+            {% if appointments %}
+            <div class="table-responsive">
+                <table class="table table-dark-custom table-hover">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Patient</th>
+                            <th>Doctor</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for appt in appointments %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>
+                                <strong style="color: var(--text-primary);">{{ appt.patient_name }}</strong>
+                                <br><small>{{ appt.email }}</small>
+                            </td>
+                            <td>{{ appt.doctor_name }}</td>
+                            <td>{{ appt.appointment_date }}</td>
+                            <td>
+                                <a href="{% url 'appointment_update' appt.pk %}" class="btn btn-action btn-edit me-1">
+                                    <i class="fas fa-edit"></i> Edit
+                                </a>
+                                <a href="{% url 'appointment_delete' appt.pk %}" class="btn btn-action btn-delete"
+                                   onclick="return confirm('Are you sure you want to delete this appointment?');">
+                                    <i class="fas fa-trash"></i> Delete
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="glass-card text-center py-5">
+                <i class="fas fa-calendar-times fa-3x mb-3" style="color: var(--text-secondary);"></i>
+                <p class="text-secondary mb-0">No appointments found. Book one using the form!</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

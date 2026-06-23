@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Our Doctors – Smart Healthcare Portal{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="animate-in">Our <span class="gradient-text" style="background: var(--gradient-2); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Doctors</span></h1>
+    <p class="animate-in animate-delay-1">Meet our team of experienced medical professionals</p>
+</div>
+
+<section class="pb-5">
+    <div class="container">
+        <div class="row g-4">
+            {% for doctor in doctors %}
+            <div class="col-md-6 col-lg-4 animate-in animate-delay-{{ forloop.counter }}">
+                <div class="doctor-card">
+                    <div class="doctor-avatar" style="background: {{ doctor.color }};">
+                        <i class="fas {{ doctor.icon }}"></i>
+                    </div>
+                    <h5>{{ doctor.name }}</h5>
+                    <p class="specialty mb-2">{{ doctor.specialty }}</p>
+                    <span class="{% if doctor.available %}badge-available{% else %}badge-unavailable{% endif %}">
+                        <i class="fas {% if doctor.available %}fa-check-circle{% else %}fa-times-circle{% endif %} me-1"></i>
+                        {% if doctor.available %}Available{% else %}Unavailable{% endif %}
+                    </span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

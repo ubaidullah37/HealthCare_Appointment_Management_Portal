@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% block title %}Contact Us – Smart Healthcare Portal{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="animate-in">Contact <span class="gradient-text" style="background: var(--gradient-2); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Us</span></h1>
+    <p class="animate-in animate-delay-1">We're here to help — reach out anytime</p>
+</div>
+
+<div class="container pb-5">
+    <div class="row g-4">
+        <!-- ═══ Contact Info ═══ -->
+        <div class="col-lg-5 animate-in animate-delay-1">
+            <div class="mb-4">
+                <div class="contact-info-card mb-3">
+                    <div class="icon-box" style="background: var(--gradient-1);">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div>
+                        <h6 class="mb-1">Address</h6>
+                        <small class="text-secondary">University of Wah, Wah Cantt, Pakistan</small>
+                    </div>
+                </div>
+                <div class="contact-info-card mb-3">
+                    <div class="icon-box" style="background: var(--gradient-2);">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <div>
+                        <h6 class="mb-1">Phone</h6>
+                        <small class="text-secondary">+92-51-9272614</small>
+                    </div>
+                </div>
+                <div class="contact-info-card mb-3">
+                    <div class="icon-box" style="background: var(--gradient-3);">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div>
+                        <h6 class="mb-1">Email</h6>
+                        <small class="text-secondary">info@healthcareportal.com</small>
+                    </div>
+                </div>
+                <div class="contact-info-card">
+                    <div class="icon-box" style="background: linear-gradient(135deg, #f5af19, #f12711);">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div>
+                        <h6 class="mb-1">Working Hours</h6>
+                        <small class="text-secondary">Mon – Sat: 9:00 AM – 6:00 PM</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══ Contact Form ═══ -->
+        <div class="col-lg-7 animate-in animate-delay-2">
+            <div class="form-glass">
+                <h4 class="mb-4"><i class="fas fa-paper-plane me-2" style="color: var(--accent);"></i>Send us a Message</h4>
+                <form>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-control" placeholder="Your name">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" placeholder="your@email.com">
+                        </div>
+                    </div>
+                    <div class="mb-3 mt-3">
+                        <label class="form-label">Subject</label>
+                        <input type="text" class="form-control" placeholder="How can we help?">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Message</label>
+                        <textarea class="form-control" rows="5" placeholder="Write your message here..."></textarea>
+                    </div>
+                    <button type="button" class="btn-glow w-100" onclick="alert('Message sent! (Demo)')">
+                        <i class="fas fa-paper-plane me-2"></i>Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
